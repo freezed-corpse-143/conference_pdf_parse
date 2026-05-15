@@ -1,0 +1,89 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% IACR conferences (CRYPTO, EUROCRYPT) use LNCS-like format
+% References: author-year with alpha-numeric keys or numeric
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+% IACR uses \cite{} for numeric or author-year references
+% Most IACR proceedings use numeric: [1], [2], etc.
+\usepackage[numbers,sort&compress]{natbib}
+
+\begin{document}
+
+\title{\Large \bf IACR Conference Paper: Template for CRYPTO/EUROCRYPT}
+\author{
+First Author\\
+University of Example\\
+{\tt first@example.edu}
+\and
+Second Author\\
+Research Lab\\
+{\tt second@example.edu}
+}
+\maketitle
+
+\begin{abstract}
+This document demonstrates the IACR conference paper format
+for CRYPTO and EUROCRYPT proceedings.
+\end{abstract}
+
+\section{Introduction}
+
+Cryptographic research published at IACR conferences follows
+specific formatting requirements. Recent advances in post-quantum
+cryptography \cite{lyubashevsky2010ideal} and zero-knowledge proofs
+\cite{groth2016size} have transformed the field. Fully homomorphic
+encryption \cite{gentry2009fully} enables computation on encrypted data.
+
+\section{Preliminaries}
+
+We recall standard definitions. A lattice $\Lambda$ is a discrete
+subgroup of $\mathbb{R}^n$. The Short Integer Solution problem
+\cite{ajtai1996generating} forms the basis of many lattice-based schemes.
+
+\section{Construction}
+
+Our scheme builds on the ring-LWE assumption \cite{lyubashevsky2010ideal}.
+We define the key generation, encryption, and decryption algorithms:
+
+\begin{equation}
+\text{pk} = (a, b = a \cdot s + e) \in R_q^2
+\end{equation}
+
+\section{Security Analysis}
+
+We prove security in the standard model, reducing to the
+decisional Ring-LWE problem \cite{regev2009lattices}.
+
+\section{Performance}
+
+Our implementation achieves encryption in 0.5ms and decryption
+in 0.3ms on a standard desktop CPU.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Scheme & Encrypt & Decrypt \\
+\midrule
+RSA-2048 & 0.1ms & 2.0ms \\
+Ring-LWE \cite{lyubashevsky2010ideal} & 0.8ms & 0.4ms \\
+\textbf{Ours} & \textbf{0.5ms} & \textbf{0.3ms} \\
+\bottomrule
+\end{tabular}
+\caption{Performance comparison.}
+\label{tab:perf}
+\end{table}
+
+\section{Conclusion}
+
+We presented a new lattice-based encryption scheme with improved performance.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{crypto_bib}
+
+\end{document}

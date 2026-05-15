@@ -1,0 +1,75 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% USENIX conferences use a two-column author-year format
+% Style similar to AAAI but with USENIX-specific styling
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[authoryear,round]{natbib}
+
+% Simulate USENIX-style heading
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\fontsize{12}{14}\bfseries}{\thesection}{1em}{}
+
+\begin{document}
+
+\title{\Large \bf USENIX Conference Paper: Template for Information Extraction}
+\author{
+{\bf First Author}\\
+University of Example\\
+{\tt first@example.edu}
+\and
+{\bf Second Author}\\
+Research Lab\\
+{\tt second@example.edu}
+}
+\maketitle
+
+\begin{abstract}
+This document demonstrates the USENIX conference paper format for PDF information extraction.
+USENIX proceedings use a two-column format with author-year citations.
+\end{abstract}
+
+\section{Introduction}
+
+This is a sample USENIX conference paper. USENIX venues include
+OSDI, NSDI, USENIX ATC, USENIX Security, and FAST.
+Recent work by \citet{vaswani2017attention} has transformed distributed systems.
+\citet{he2016deep} demonstrated new approaches to storage architecture.
+
+\section{Related Work}
+\citet{kingma2014adam} proposed optimization techniques for distributed training.
+\citet{goodfellow2014generative} introduced architectural patterns for fault tolerance.
+
+\section{Design}
+Our system architecture uses a novel approach:
+\begin{equation}
+\text{Throughput} = \frac{N \cdot \text{BatchSize}}{\text{Latency}}
+\end{equation}
+
+\section{Evaluation}
+We evaluate on production workloads.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+System & Throughput & Latency \\
+\midrule
+Baseline & 100K ops/s & 10ms \\
+\textbf{Ours} & \textbf{250K ops/s} & \textbf{4ms} \\
+\bottomrule
+\end{tabular}
+\caption{Performance comparison.}
+\label{tab:results}
+\end{table}
+
+\section{Conclusion}
+We presented a novel system architecture with significant performance improvements.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{usenix_bib}
+
+\end{document}

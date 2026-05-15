@@ -1,0 +1,95 @@
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\usepackage{icml2025}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{A Sample ICML Paper: Template for Extraction Testing}
+
+\begin{icmlauthorlist}
+\icmlauthor{First Author}{aff1}
+\icmlauthor{Second Author}{aff1,aff2}
+\end{icmlauthorlist}
+
+\icmlaffiliation{aff1}{University One, City, Country}
+\icmlaffiliation{aff2}{Company Two, City, Country}
+
+\icmlcorrespondingauthor{First Author}{first@university.edu}
+]
+
+\begin{abstract}
+This document demonstrates the ICML paper format for testing PDF information extraction.
+ICML papers are two-column, 10-point font, with author-year citations.
+The abstract should concisely summarize the paper's contributions in 4-6 sentences.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+This is a sample ICML paper for testing extraction scripts.
+Machine learning papers published at ICML follow a specific two-column format.
+Recent advances in optimization have improved training efficiency
+\cite{kingma2014adam}. Deep learning approaches \cite{he2016deep}
+have become the dominant paradigm.
+
+Our main contributions are: (1) a novel optimization algorithm,
+(2) theoretical convergence guarantees, and
+(3) empirical validation across multiple benchmarks.
+
+\section{Related Work}
+\label{sec:related}
+
+\citet{kingma2014adam} proposed the Adam optimizer which has become
+the standard for deep learning. \citet{goodfellow2014generative}
+introduced generative adversarial networks.
+More recently, \citet{vaswani2017attention} proposed the Transformer
+architecture.
+
+\section{Methodology}
+\label{sec:method}
+
+Our approach builds on stochastic gradient descent with adaptive step sizes.
+Given a loss function $\mathcal{L}(\theta)$, we update parameters as:
+\begin{equation}
+\theta_{t+1} = \theta_t - \eta_t \nabla \mathcal{L}(\theta_t)
+\label{eq:update}
+\end{equation}
+
+\section{Experiments}
+\label{sec:experiments}
+
+We evaluate on CIFAR-10, ImageNet \cite{russakovsky2015imagenet},
+and language modeling benchmarks \cite{vaswani2017attention}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Method} & \textbf{CIFAR-10} & \textbf{ImageNet} \\
+\midrule
+SGD & 92.1\% & 74.3\% \\
+Adam \cite{kingma2014adam} & 93.5\% & 76.1\% \\
+\textbf{Ours} & \textbf{94.2\%} & \textbf{77.5\%} \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of optimization methods.}
+\label{tab:results}
+\end{table}
+
+\section{Conclusion}
+
+We presented a novel optimization algorithm that improves upon Adam
+with better convergence guarantees. Experiments show consistent improvements
+across vision and language tasks.
+
+\bibliographystyle{icml2025}
+\bibliography{icml_bib}
+
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+% NDSS uses ISOC format, two-column, numeric citations
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+
+\begin{document}
+
+\title{\Large \bf NDSS Conference Paper: Template for Extraction Testing}
+\author{First Author\\University\\{\tt first@example.edu}
+\and Second Author\\Lab\\{\tt second@example.edu}}
+\maketitle
+
+\begin{abstract}
+This document demonstrates the NDSS conference paper format
+for the Network and Distributed System Security Symposium.
+\end{abstract}
+
+\section{Introduction}
+
+Network security research at NDSS covers a broad range of topics.
+Recent work on DNS security \cite{mockapetris1987domain} and TLS
+vulnerabilities \cite{dierks2008transport} has led to significant
+improvements in internet security. Software-defined networking
+\cite{mckeown2008openflow} has introduced new security challenges.
+
+\section{Threat Model}
+
+We consider a network adversary with standard Dolev-Yao capabilities
+\cite{dolev1983security}. BGP hijacking attacks \cite{butler2002survey}
+remain a significant concern for internet routing security.
+
+\section{System Design}
+
+Our detection system monitors BGP announcements in real-time:
+\begin{equation}
+\text{Score}(a) = \sum_{p \in \text{prefixes}(a)} w_p \cdot \delta(p, a)
+\end{equation}
+
+\section{Evaluation}
+
+We evaluate on real BGP data from RouteViews and RIPE RIS.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Method & Precision & Recall \\
+\midrule
+BGPmon & 85\% & 72\% \\
+\textbf{Ours} & \textbf{94\%} & \textbf{89\%} \\
+\bottomrule
+\end{tabular}
+\caption{Detection performance.}
+\end{table}
+
+\section{Conclusion}
+
+We presented a real-time BGP hijacking detection system with high accuracy.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{ndss_bib}
+
+\end{document}

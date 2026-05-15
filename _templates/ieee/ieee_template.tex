@@ -1,0 +1,70 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{cite}
+
+\begin{document}
+
+\title{IEEE Conference Paper: Template for Information Extraction}
+\author{\IEEEauthorblockN{First Author}
+\IEEEauthorblockA{University of Example\\
+City, Country\\
+Email: first@example.edu}
+\and
+\IEEEauthorblockN{Second Author}
+\IEEEauthorblockA{Research Lab\\
+City, Country\\
+Email: second@example.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+This document demonstrates the IEEE conference paper format for PDF information extraction.
+IEEE proceedings use a two-column format with numeric citations.
+\end{abstract}
+
+\section{Introduction}
+
+This is a sample IEEE conference paper. IEEE proceedings cover many venues
+including ICDE, INFOCOM, IEEE S\&P, and others.
+Recent work by \cite{vaswani2017attention} has transformed the field.
+\cite{he2016deep} demonstrated the effectiveness of residual learning
+in computer vision tasks.
+
+\section{Related Work}
+\cite{kingma2014adam} proposed the Adam optimizer which is widely used.
+\cite{goodfellow2014generative} introduced generative adversarial networks.
+
+\section{Methodology}
+Our approach uses a novel architecture:
+\begin{equation}
+f(x) = \sigma(Wx + b)
+\end{equation}
+
+\section{Experiments}
+We evaluate on standard benchmarks.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lc}
+\toprule
+Method & Accuracy \\
+\midrule
+Baseline & 75.0\% \\
+\textbf{Ours} & \textbf{82.3\%} \\
+\bottomrule
+\end{tabular}
+\caption{Experimental results.}
+\label{tab:results}
+\end{table}
+
+\section{Conclusion}
+We presented a novel approach with significant improvements.
+
+\bibliographystyle{IEEEtran}
+\bibliography{ieee_bib}
+
+\end{document}

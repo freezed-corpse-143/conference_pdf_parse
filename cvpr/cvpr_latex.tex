@@ -1,0 +1,131 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[review]{cvpr}
+
+% Standard packages
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{12345}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\title{A Sample CVPR Paper: Template for Information Extraction Testing}
+
+\author{First Author\\
+Institution One\\
+{\tt\small first@institution.edu}
+\and
+Second Author\\
+Institution Two\\
+{\tt\small second@institution.edu}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document demonstrates the CVPR paper format for testing PDF information extraction.
+CVPR papers are two-column, 10-point font, with author-year citations using natbib.
+The abstract should concisely summarize the paper's contributions.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+This is a sample CVPR paper for testing the extraction scripts.
+Computer vision papers published at CVPR follow a specific two-column format
+with strict page limits. The introduction should motivate the problem and
+state the contributions clearly.
+
+Recent advances in deep learning have revolutionized computer vision
+\cite{he2016deep}. Convolutional neural networks \cite{krizhevsky2012imagenet}
+and vision transformers \cite{dosovitskiy2020image} have achieved
+state-of-the-art results across many benchmarks.
+
+Our main contributions are: (1) a novel architecture for image recognition,
+(2) extensive experiments on standard datasets, and (3) analysis of failure modes.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Deep Learning for Vision}
+
+Deep learning has become the dominant paradigm in computer vision.
+Early work by \citet{krizhevsky2012imagenet} demonstrated the effectiveness
+of deep CNNs on ImageNet classification. Subsequently,
+\citet{he2016deep} introduced residual connections that enabled training
+of much deeper networks.
+
+\subsection{Attention Mechanisms}
+
+Attention mechanisms have been widely adopted in vision tasks.
+\citet{vaswani2017attention} introduced the Transformer architecture,
+which \citet{dosovitskiy2020image} adapted for vision tasks as
+Vision Transformer (ViT). More recently, \citet{liu2021swin} proposed
+the Swin Transformer with hierarchical feature maps.
+
+\section{Methodology}
+\label{sec:method}
+
+Our approach combines the strengths of CNNs and Transformers.
+Given an input image $\mathbf{X} \in \mathbb{R}^{H \times W \times C}$,
+we first extract multi-scale features using a CNN backbone,
+then apply cross-attention between feature levels.
+
+The overall architecture can be formulated as:
+\begin{equation}
+\mathbf{Y} = \text{CrossAttn}(\text{CNN}(\mathbf{X}), \mathbf{P})
+\label{eq:main}
+\end{equation}
+where $\mathbf{P}$ represents learned position embeddings.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Datasets}
+
+We evaluate on three standard benchmarks: ImageNet-1K \cite{russakovsky2015imagenet},
+COCO \cite{lin2014microsoft}, and ADE20K \cite{zhou2017scene}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{ImageNet} & \textbf{COCO} & \textbf{ADE20K} \\
+\midrule
+ResNet-50 & 76.1 & 34.2 & 42.1 \\
+ViT-B/16 & 77.9 & 35.8 & 44.3 \\
+Swin-B & 78.5 & 36.5 & 45.8 \\
+\textbf{Ours} & \textbf{79.2} & \textbf{37.1} & \textbf{46.5} \\
+\bottomrule
+\end{tabular}
+\caption{Comparison with state-of-the-art methods on standard benchmarks.}
+\label{tab:results}
+\end{table}
+
+\subsection{Implementation Details}
+
+We train for 300 epochs using AdamW optimizer
+with a batch size of 1024. The learning rate is warmed up
+for 5 epochs and then follows a cosine decay schedule.
+
+\section{Conclusion}
+
+We presented a hybrid CNN-Transformer architecture that achieves
+state-of-the-art results on image classification, object detection,
+and semantic segmentation. Our approach effectively combines local
+feature extraction with global attention. Future work will explore
+extensions to video understanding and 3D vision tasks.
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{cvpr_bib}
+}
+
+\end{document}

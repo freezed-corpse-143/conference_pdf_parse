@@ -1,0 +1,74 @@
+\PassOptionsToPackage{expansion=false,protrusion=false}{microtype}
+\documentclass[sigconf,review]{acmart}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\begin{document}
+
+\title{ACM Conference Paper: Template for Information Extraction}
+\author{First Author}
+\affiliation{%
+  \institution{University of Example}
+  \city{City}
+  \country{Country}
+}
+\email{first@example.edu}
+
+\author{Second Author}
+\affiliation{%
+  \institution{Research Lab}
+  \city{City}
+  \country{Country}
+}
+\email{second@example.edu}
+
+\begin{abstract}
+This document demonstrates the ACM conference paper format for PDF information extraction.
+ACM proceedings use a two-column format with author-year citations.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+This is a sample ACM conference paper. ACM proceedings cover many venues
+including SIGMOD, SIGKDD, SIGIR, SIGCOMM, ASPLOS, and others.
+Recent work by \citet{vaswani2017attention} has transformed the field.
+\citet{he2016deep} demonstrated the effectiveness of residual learning.
+
+\section{Related Work}
+\citet{kingma2014adam} proposed the Adam optimizer.
+\citet{goodfellow2014generative} introduced GANs.
+
+\section{Methodology}
+Our approach uses a novel architecture:
+\begin{equation}
+f(x) = \sigma(Wx + b)
+\end{equation}
+
+\section{Experiments}
+We evaluate on standard benchmarks. Results in Table~\ref{tab:results}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lc}
+\toprule
+Method & Accuracy \\
+\midrule
+Baseline & 75.0\% \\
+\textbf{Ours} & \textbf{82.3\%} \\
+\bottomrule
+\end{tabular}
+\caption{Experimental results.}
+\label{tab:results}
+\end{table}
+
+\section{Conclusion}
+We presented a novel approach with significant improvements over baselines.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{acm_bib}
+
+\end{document}
